@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- make sure you LINK the HTML and CSS files together -->
+    <link rel="stylesheet" href="style.css" />
+    <title>Esc Rm 1</title>
+  </head>
+  <body>
+    <!-- children of the body element -->
+    <div class="row1"></div>
+    <div class="row2">
+      <div class="box">
+        <img
+          src="images/flashlight.png"
+          id="box1"
+          class="center-content clickable"
+          onclick="flashlightCursor(), unhide()"
+        />
+      </div>
+      <div class="box">
+        <img
+          src="images/question1.png"
+          id="box2"
+          class="center-content opacity float1 hidden question"
+          onclick="question1()"
+        />
+      </div>
+      <div class="box">
+        <img
+          src="images/question1.png"
+          id="box3"
+          class="center-content opacity float2 hidden question"
+          onclick="question2()"
+        />
+      </div>
+      <div class="box">
+        <img
+          src="images/question1.png"
+          id="box4"
+          class="center-content opacity float3 hidden question"
+          onclick="question3()"
+        />
+      </div>
+      <div class="box">
+        <img
+          src="images/question1.png"
+          id="box5"
+          class="center-content opacity float4 hidden question"
+          onclick="question4()"
+        />
+      </div>
+    </div>
+    <div class="darkness"></div>
+    <img
+      src="images/dialogue/solve.png"
+      id="dialogue2"
+      class="center-content float5 hidden"
+      onclick="showPuzzleModal()"
+    />
+    <div class="modal center-content" id="myModal">
+      <div class="parentmodaldiv center-content">
+        <div class="modaldiv">
+          <h1>CRYPTOGRAM</h1>
+        </div>
+
+        <div class="modaldiv center-content">
+          <input
+            type="text"
+            id="userAnswer1"
+            class="answer"
+            autocomplete="off"
+          />
+          <input
+            type="text"
+            id="userAnswer2"
+            class="answer"
+            autocomplete="off"
+          />
+          <input
+            type="text"
+            id="userAnswer3"
+            class="answer"
+            autocomplete="off"
+          />
+
+          <input
+            type="text"
+            id="userAnswer4"
+            class="answer"
+            autocomplete="off"
+          />
+          <h3>.........</h3>
+          <h2>L</h2>
+          <input
+            type="text"
+            id="userAnswer3"
+            class="answer"
+            autocomplete="off"
+          />
+          <h2>B</h2>
+        </div>
+        <div class="modaldiv center-content">
+          <button class="button" onclick="checkAnswer()">Submit</button>
+        </div>
+        <p id="result"></p>
+
+        <div class="modaldiv center-content">
+          <button id="modal-inventory" onclick="hint()">Show Inventory?</button>
+          <div class="modaldiv2 center-content">
+            <p id="Letter" class="hidden">First Letters...</p>
+            <div class="modal-box" id="modalbox">
+              <img
+                src="images/computer.png"
+                id="computer"
+                class="hidden center-content"
+              />
+            </div>
+            <div class="modal-box">
+              <img
+                src="images/apple.png"
+                id="apple"
+                class="hidden center-content"
+              />
+            </div>
+            <div class="modal-box">
+              <img
+                src="images/tape.png"
+                id="tape"
+                class="hidden center-content"
+              />
+            </div>
+            <div class="modal-box">
+              <img
+                src="images/scissors.png"
+                id="scissors"
+                class="hidden center-content"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="hidden">Show Inventory</button>
+    <div id="storyModal" class="hidden dialogue-box" onclick="next1()">
+      <p id="storyText"></p>
+      <p class="continue-text">CLICK TO CONTINUE →</p>
+    </div>
+
+    <a
+      href="https://733cnl.csb.app/"
+      id="dialogue3"
+      class="hidden dialogue-link"
+    >
+      <div class="dialogue-box">
+        <p>I've figured it out! Time to rescue the kitties!</p>
+        <p class="continue-text">CLICK TO CONTINUE →</p>
+      </div>
+    </a>
+  </body>
+  <script src="script.js"></script>
+</html>
