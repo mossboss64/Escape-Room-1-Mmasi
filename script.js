@@ -216,11 +216,6 @@ function modalClose() {
   question3Click = false;
   question4Click = false;
 }
-let answers = [
-  document.getElementById("userAnswer1").value.toUpperCase(),
-  document.getElementById("userAnswer2").value.toUpperCase(),
-  document.getElementById("userAnswer3").value.toUpperCase(),
-];
 
 function checkAnswer() {
   let answers = [
