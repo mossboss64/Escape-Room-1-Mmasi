@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- make sure you LINK the HTML and CSS files together -->
     <link rel="stylesheet" href="style.css" />
-    <title>Esc Rm 1</title>
+    <title>Esc Rm 1(2)</title>
   </head>
   <body>
     <!-- children of the body element -->
@@ -15,7 +15,7 @@
         <img
           src="images/flashlight.png"
           id="box1"
-          class="center-content clickable"
+          class="center-content clickable hidden"
           onclick="flashlightCursor(), unhide()"
         />
       </div>
@@ -32,7 +32,7 @@
           src="images/question1.png"
           id="box3"
           class="center-content opacity float2 hidden question"
-          onclick="question2()"
+          onclick="question2(), meow()"
         />
       </div>
       <div class="box">
@@ -52,7 +52,7 @@
         />
       </div>
     </div>
-    <div class="darkness"></div>
+    <div class="darkness hidden" id="darkness"></div>
     <img
       src="images/dialogue/solve.png"
       id="dialogue2"
@@ -61,10 +61,11 @@
     />
     <div class="modal center-content" id="myModal">
       <div class="parentmodaldiv center-content">
-        <div class="modaldiv">
-          <h1>CRYPTOGRAM</h1>
+        <div class="modaldiv center-content">
+          <h1>WHATS THE PASSWORD...</h1>
+          <p>Trespassors prohibited!</p>
         </div>
-
+ 
         <div class="modaldiv center-content">
           <input
             type="text"
@@ -95,7 +96,7 @@
           <h2>L</h2>
           <input
             type="text"
-            id="userAnswer3"
+            id="userAnswer5"
             class="answer"
             autocomplete="off"
           />
@@ -107,33 +108,35 @@
         <p id="result"></p>
 
         <div class="modaldiv center-content">
-          <button id="modal-inventory" onclick="hint()">Show Inventory?</button>
           <div class="modaldiv2 center-content">
+            <button id="inventory-button" class="inventorybutton hidden" onclick="hint()">
+              SHOW INVENTORY
+            </button>
             <p id="Letter" class="hidden">First Letters...</p>
             <div class="modal-box" id="modalbox">
               <img
-                src="images/computer.png"
+                src="images/computer2.png"
                 id="computer"
                 class="hidden center-content"
               />
             </div>
             <div class="modal-box">
               <img
-                src="images/apple.png"
+                src="images/apple2.png"
                 id="apple"
                 class="hidden center-content"
               />
             </div>
             <div class="modal-box">
               <img
-                src="images/tape.png"
+                src="images/tape2.png"
                 id="tape"
                 class="hidden center-content"
               />
             </div>
             <div class="modal-box">
               <img
-                src="images/scissors.png"
+                src="images/scissors2.png"
                 id="scissors"
                 class="hidden center-content"
               />
@@ -143,22 +146,73 @@
       </div>
     </div>
 
-    <button class="hidden">Show Inventory</button>
-    <div id="storyModal" class="hidden dialogue-box" onclick="next1()">
-      <p id="storyText"></p>
-      <p class="continue-text">CLICK TO CONTINUE →</p>
+   
+    <div id="storyModal" class="story-modal ">
+      <div class="story-content">
+        <div class="story-indicator" id="storyIndicator">1 / 3</div>
+
+
+        <p id="storyText">There's always been this strange door here in the skybox...it smells like</p>
+
+        <button id="storyContinue" class="storyContinue"onclick="nextIntro()">CONTINUE →</button>
+      </div>
+    </div>
+    <div id="gloveModal" class="story-modal hidden">
+      <div class="story-content">
+        <img src="images/gloves.png" class="picture" />
+        <p>These gloves look like they've been used for some kind of experiment...</p>
+        <button class="storyContinue" onclick="closeGloveModal()">
+          CONTINUE →
+        </button>
+      </div>
     </div>
 
+    <div id="posterModal" class="story-modal hidden">
+      <div class="story-content">
+        <img src="images/cat-poster.jpg" class="picture" />
+        <p>Hmm, a cat anatomy poster...</p>
+        <button class="storyContinue" onclick="closePosterModal()">
+          CONTINUE →
+        </button>
+      </div>
+    </div>
+
+    <div id="storyModal" class="story-modal hidden">
+      <div class="story-content" id="dialogue-wrong">
+        <div class="story-indicator">1 / 1</div>
+
+        <p>YOU MAY NOT PASS</p>
+
+        <button id="storyContinue" class="storyContinue" onclick="restartCrypto()">RESTART →</button>
+      </div>
+    </div>
     <a
       href="https://733cnl.csb.app/"
       id="dialogue3"
-      class="hidden dialogue-link"
+      class="story-modal hidden dialogue-link"
     >
-      <div class="dialogue-box">
-        <p>I've figured it out! Time to rescue the kitties!</p>
-        <p class="continue-text">CLICK TO CONTINUE →</p>
+      <div class="story-content">
+        <div class="story-indicator">SUCCESS!</div>
+
+        <p>The door opened, what's inside here?</p>
+
+        <div id="storyContinue" class="storyContinue">CONTINUE</div>
       </div>
     </a>
+    <div class=""><img src="images/cat-poster.jpg" id="poster"
+      class="center-content float6 clickable hidden"
+      onclick="anatomy()"></div>
+      <div class=""><img src="images/gloves.png" id="gloves"
+        class="center-content float4 clickable hidden"
+        onclick="glove()"></div>  
+    <audio id="meow" src="audio/meow.mp3" preload="auto"></audio>
+    <audio id="hiss" src="audio/hiss.mp3" preload="auto"></audio>
+    <audio id="click" src="audio/click.mp3" preload="auto"></audio>
+    <audio id="door" src="audio/door.mp3" preload="auto"></audio>
+<audio id="computerSound" src="audio/computa.mp3" preload="auto"></audio>
+<audio id="scissorSound" src="audio/scissor-effect.mp3" preload="auto"></audio>
+<audio id="tapeSound" src="audio/tape-sound.mp3" preload="auto"></audio>
+<audio id="backgroundMusic" src="audio/bgsound.mp3" loop preload="auto"></audio>
   </body>
   <script src="script.js"></script>
 </html>
