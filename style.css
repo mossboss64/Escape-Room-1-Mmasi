@@ -209,9 +209,8 @@ body {
   box-sizing: border-box;
   font-family: "Rubik Wet Paint", cursive;
   flex-direction: column;
-  opacity: 1;
   background: #c5c5c5;
-  opacity: 75%;
+  opacity: 85%;
   border: 2px solid #819477;
   border-radius: 10px;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
